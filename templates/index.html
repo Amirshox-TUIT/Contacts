@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная | Amirshox</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="/" class="logo">Amirshox</a>
+      <ul>
+        <li><a href="{% url 'about' %}">Обо мне</a></li>
+        <li><a href="{% url 'contacts' %}">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="hero">
+    <h1>Привет, я <span>Amirshox</span> 👋</h1>
+    <p>Backend-разработчик | Python | Django | SQL</p>
+    <a href="{% url 'contacts' %}">Связаться со мной</a>
+  </section>
+
+  <section id="features">
+    <h2>Что я делаю</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Backend разработка</h3>
+        <p>Создаю надёжные и быстрые серверные приложения на Python и Django.</p>
+      </div>
+      <div class="card">
+        <h3>Базы данных</h3>
+        <p>Оптимизация SQL-запросов, работа с PostgreSQL и MySQL.</p>
+      </div>
+      <div class="card">
+        <h3>API</h3>
+        <p>Проектирование и реализация REST API для проектов любого уровня.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Amirshox | Все права защищены</p>
+  </footer>
+</body>
+</html>

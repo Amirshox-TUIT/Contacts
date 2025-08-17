@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Обо мне</title>
+    <link rel="stylesheet" href="{% static 'css/styleAbout.css' %}">
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="logo">MyPortfolio</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li><a href="{% url 'about' %}" class="active">Обо мне</a></li>
+            <li><a href="{% url 'contacts' %}">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="hero">
+    <div class="hero-content">
+        <h1>Привет 👋, я <span>Амиршох</span></h1>
+        <p>Backend-разработчик, изучаю Python/Django и создаю крутые проекты 🚀</p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Мои навыки</h2>
+    <div class="skills-grid">
+        <div class="skill-card">Python</div>
+        <div class="skill-card">Django</div>
+        <div class="skill-card">SQL</div>
+        <div class="skill-card">HTML & CSS</div>
+        <div class="skill-card">Git & GitHub</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Проекты</h2>
+    <div class="project-card">
+        <h3>Blog App</h3>
+        <p>Веб-приложение для ведения блога на Django с регистрацией пользователей.</p>
+    </div>
+    <div class="project-card">
+        <h3>E-commerce</h3>
+        <p>Мини-интернет магазин: корзина, заказы, аутентификация.</p>
+    </div>
+</section>
+
+<section id="hobbies">
+    <h2>Хобби</h2>
+    <p>Люблю изучать новые технологии, решать задачи на алгоритмы и смотреть аниме 🎬</p>
+</section>
+
+<footer>
+    <p>© 2025 Мой сайт | Сделано с ❤️ и Django</p>
+</footer>
+</body>
+</html>

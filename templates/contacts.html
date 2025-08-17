@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Контакты</title>
+    <link rel="stylesheet" href="{% static 'css/styleContacts.css' %}">
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="logo">MyPortfolio</div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Главная</a></li>
+            <li><a href="{% url 'about' %}">Обо мне</a></li>
+            <li><a href="{% url 'contacts' %}" class="active">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="contacts">
+    <h1>Свяжитесь со мной</h1>
+
+    <div class="contact-info">
+        <p><strong>Телефон:</strong> {{ phone }}</p>
+        <p><strong>Email:</strong> <a href="mailto:{{ email }}">{{ email }}</a></p>
+        <p><strong>Telegram:</strong> <a href="https://t.me/{{ telegram|slice:'1:' }}" target="_blank">{{ telegram }}</a></p>
+        <p><strong>GitHub:</strong> <a href="{{ github }}" target="_blank">{{ github }}</a></p>
+        <p><strong>LinkedIn:</strong> <a href="{{ linkedin }}" target="_blank">{{ linkedin }}</a></p>
+    </div>
+
+    <div class="contact-form">
+        <h2>Напишите мне</h2>
+        <form method="post">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="email" name="email" placeholder="Ваш email" required>
+            <textarea name="message" placeholder="Ваше сообщение" rows="5" required></textarea>
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 Мой сайт | Сделано с ❤️ на Django</p>
+</footer>
+</body>
+</html>
